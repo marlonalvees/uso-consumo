@@ -8,6 +8,7 @@ import { CloseIcon, ImageIcon, PlusIcon } from './icons'
 import Sheet from './ui/Sheet'
 import QuantityStepper from './ui/QuantityStepper'
 import ItemSearchSelect from './ItemSearchSelect'
+import { STOCK_ENABLED } from '../lib/features'
 
 interface ItemRow {
   itemId: string
@@ -208,7 +209,7 @@ export default function OrderFulfillmentModal({
       }
     >
       <div className="space-y-5">
-        {!isOwnerMode && shipped && (
+        {STOCK_ENABLED && !isOwnerMode && shipped && (
           <p className="rounded-xl bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800">
             Esse pedido já foi {order.status === 'ENVIADO' ? 'enviado' : 'entregue'}. Mudar as quantidades devolve ou baixa a
             diferença do estoque automaticamente.
@@ -259,7 +260,7 @@ export default function OrderFulfillmentModal({
                         <p className="text-xs text-gray-500">
                           {row.packagingName}
                           {row.requestedQuantity > 0 ? ` · pedido: ${row.requestedQuantity}` : ' · incluído agora'}
-                          {!isOwnerMode && (
+                          {STOCK_ENABLED && !isOwnerMode && (
                             <span className={lowStock ? 'font-bold text-red-600' : ''}> · estoque: {row.stock}</span>
                           )}
                         </p>

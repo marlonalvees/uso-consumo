@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { Item } from '../types'
 import { normalizeText } from '../lib/text'
 import { CloseIcon, SearchIcon } from './icons'
+import { STOCK_ENABLED } from '../lib/features'
 
 interface ItemSearchSelectProps {
   items: Item[]
@@ -96,7 +97,7 @@ export default function ItemSearchSelect({ items, value, onChange, placeholder }
                 >
                   <span className="min-w-0 truncate">{item.name}</span>
                   <span className="shrink-0 text-xs text-gray-400">
-                    estoque: {item.stockQuantity} {item.packaging.name}
+                    {STOCK_ENABLED ? `estoque: ${item.stockQuantity} ${item.packaging.name}` : item.packaging.name}
                   </span>
                 </button>
               </li>

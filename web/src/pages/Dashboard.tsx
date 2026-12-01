@@ -6,6 +6,7 @@ import { STATUS_HEX, STATUS_LABELS, STATUS_ORDER } from '../lib/orderStatus'
 import { DATE_PRESET_OPTIONS, matchesDatePreset, type DatePreset } from '../lib/dateFilter'
 import { formatCurrency } from '../lib/format'
 import { isLowStock } from '../lib/stock'
+import { STOCK_ENABLED } from '../lib/features'
 import { cardClass, selectClass } from '../lib/ui'
 import { AlertIcon, BoxIcon, ChevronRightIcon, ClockIcon, CoinIcon, TruckIcon, CheckIcon, ClipboardIcon } from '../components/icons'
 import StageBar from '../components/charts/StageBar'
@@ -205,7 +206,7 @@ export default function Dashboard() {
       <h1 className="text-2xl font-extrabold text-gray-900">Início</h1>
       <p className="mb-5 text-sm text-gray-500">Panorama dos pedidos de uso e consumo.</p>
 
-      <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div className={`mb-6 grid grid-cols-1 gap-3 ${STOCK_ENABLED ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
         <AttentionCard
           icon={ClipboardIcon}
           tone="bg-red-50 text-red-600"
@@ -220,13 +221,15 @@ export default function Dashboard() {
           label="enviados há mais de 3 dias sem confirmação"
           onClick={() => navigate('/gestao', { state: { focusStatus: 'ENVIADO' } })}
         />
-        <AttentionCard
-          icon={AlertIcon}
-          tone="bg-amber-50 text-amber-700"
-          count={belowMin}
-          label="itens no estoque mínimo ou abaixo"
-          onClick={() => navigate('/compras')}
-        />
+        {STOCK_ENABLED && (
+          <AttentionCard
+            icon={AlertIcon}
+            tone="bg-amber-50 text-amber-700"
+            count={belowMin}
+            label="itens no estoque mínimo ou abaixo"
+            onClick={() => navigate('/compras')}
+          />
+        )}
       </div>
 
       <div className="mb-5 flex flex-wrap items-center gap-2">
