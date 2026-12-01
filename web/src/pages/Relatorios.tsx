@@ -5,6 +5,7 @@ import { downloadCsv } from '../lib/csv'
 import { formatCurrency, formatDate, formatHours, formatMonth } from '../lib/format'
 import { RECEIPT_ISSUE_LABELS } from '../lib/orderStatus'
 import { btnSecondary, cardClass, selectClass } from '../lib/ui'
+import { STOCK_ENABLED } from '../lib/features'
 import Tabs from '../components/ui/Tabs'
 import EmptyState from '../components/ui/EmptyState'
 import { SkeletonCards } from '../components/ui/Skeleton'
@@ -387,14 +388,14 @@ export default function Relatorios() {
           { value: 'atendimento', label: 'Atendimento' },
           { value: 'divergencias', label: 'Divergências' },
           { value: 'extras', label: 'Itens extras' },
-          { value: 'parados', label: 'Itens parados' },
+          ...(STOCK_ENABLED ? [{ value: 'parados' as const, label: 'Itens parados' }] : []),
         ]}
       />
       {tab === 'consumo' && <ConsumptionTab />}
       {tab === 'atendimento' && <ServiceTimeTab />}
       {tab === 'divergencias' && <DivergencesTab />}
       {tab === 'extras' && <ExtrasTab />}
-      {tab === 'parados' && <IdleItemsTab />}
+      {STOCK_ENABLED && tab === 'parados' && <IdleItemsTab />}
     </div>
   )
 }

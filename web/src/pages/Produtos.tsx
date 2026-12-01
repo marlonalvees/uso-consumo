@@ -11,6 +11,7 @@ import ProductEditModal from '../components/ProductEditModal'
 import PhotoLightbox from '../components/PhotoLightbox'
 import { normalizeText } from '../lib/text'
 import { isLowStock } from '../lib/stock'
+import { STOCK_ENABLED } from '../lib/features'
 
 const currencyFormatter = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
 
@@ -235,14 +236,16 @@ export default function Produtos({ hideTitle = false }: ProdutosProps = {}) {
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         {!hideTitle && <h1 className="text-2xl font-semibold text-gray-900">Produtos</h1>}
         <div className="ml-auto flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => setSuggestionsOpen(true)}
-            className="press inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-sm font-bold text-gray-800 ring-1 ring-gray-200 transition hover:bg-gray-50"
-          >
-            <SparklesIcon className="h-4 w-4 text-orange-base" />
-            Sugerir mínimo pelo consumo
-          </button>
+          {STOCK_ENABLED && (
+            <button
+              type="button"
+              onClick={() => setSuggestionsOpen(true)}
+              className="press inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-sm font-bold text-gray-800 ring-1 ring-gray-200 transition hover:bg-gray-50"
+            >
+              <SparklesIcon className="h-4 w-4 text-orange-base" />
+              Sugerir mínimo pelo consumo
+            </button>
+          )}
           <button
             type="button"
             onClick={() => setCreating(true)}
@@ -358,12 +361,14 @@ export default function Produtos({ hideTitle = false }: ProdutosProps = {}) {
                       <p className="text-xs text-gray-500">Custo médio</p>
                       <p className="text-gray-900">{formatCurrency(item.price)}</p>
                     </div>
-                    <div>
-                      <p className="text-xs text-gray-400">Estoque</p>
-                      <p className={lowStock ? 'font-medium text-red-base' : 'text-gray-900'}>
-                        {item.stockQuantity} <span className="text-gray-400">/ mín. {item.minStock}</span>
-                      </p>
-                    </div>
+                    {STOCK_ENABLED && (
+                      <div>
+                        <p className="text-xs text-gray-400">Estoque</p>
+                        <p className={lowStock ? 'font-medium text-red-base' : 'text-gray-900'}>
+                          {item.stockQuantity} <span className="text-gray-400">/ mín. {item.minStock}</span>
+                        </p>
+                      </div>
+                    )}
                     <div>
                       <p className="text-xs text-gray-400">Categoria</p>
                       <p className="wrap-break-word text-gray-900">{item.category.name}</p>
@@ -409,7 +414,7 @@ export default function Produtos({ hideTitle = false }: ProdutosProps = {}) {
                   <th className="px-4 py-2 text-left font-medium text-gray-500">Custo médio</th>
                   <th className="px-4 py-2 text-left font-medium text-gray-500">Categoria</th>
                   <th className="px-4 py-2 text-left font-medium text-gray-500">Fornecedor</th>
-                  <th className="px-4 py-2 text-left font-medium text-gray-500">Estoque</th>
+                  {STOCK_ENABLED && <th className="px-4 py-2 text-left font-medium text-gray-500">Estoque</th>}
                   <th className="px-4 py-2 text-left font-medium text-gray-500">Status</th>
                   <th className="px-4 py-2 text-right font-medium text-gray-500">Ações</th>
                 </tr>
@@ -432,12 +437,14 @@ export default function Produtos({ hideTitle = false }: ProdutosProps = {}) {
                       <td className="px-4 py-3 text-gray-600">{formatCurrency(item.price)}</td>
                       <td className="px-4 py-3 text-gray-600">{item.category.name}</td>
                       <td className="px-4 py-3 text-gray-600">{item.supplier?.name ?? '—'}</td>
-                      <td className="px-4 py-3">
-                        <span className={`font-medium ${lowStock ? 'text-red-base' : 'text-gray-900'}`}>
-                          {item.stockQuantity}
-                        </span>
-                        <span className="text-gray-400"> / mín. {item.minStock}</span>
-                      </td>
+                      {STOCK_ENABLED && (
+                        <td className="px-4 py-3">
+                          <span className={`font-medium ${lowStock ? 'text-red-base' : 'text-gray-900'}`}>
+                            {item.stockQuantity}
+                          </span>
+                          <span className="text-gray-400"> / mín. {item.minStock}</span>
+                        </td>
+                      )}
                       <td className="px-4 py-3">
                         <button
                           type="button"
@@ -488,16 +495,18 @@ export default function Produtos({ hideTitle = false }: ProdutosProps = {}) {
         onSaved={handleSaved}
       />
 
-      <StockSuggestionsSheet
-        open={suggestionsOpen}
-        items={items}
-        onClose={() => setSuggestionsOpen(false)}
-        onApplied={(updated) => {
-          const byId = new Map(updated.map((i) => [i.id, i]))
-          setItems((prev) => prev.map((i) => byId.get(i.id) ?? i))
-          setSuggestionsOpen(false)
-        }}
-      />
+      {STOCK_ENABLED && (
+        <StockSuggestionsSheet
+          open={suggestionsOpen}
+          items={items}
+          onClose={() => setSuggestionsOpen(false)}
+          onApplied={(updated) => {
+            const byId = new Map(updated.map((i) => [i.id, i]))
+            setItems((prev) => prev.map((i) => byId.get(i.id) ?? i))
+            setSuggestionsOpen(false)
+          }}
+        />
+      )}
 
       {creating && (
         <ProductEditModal

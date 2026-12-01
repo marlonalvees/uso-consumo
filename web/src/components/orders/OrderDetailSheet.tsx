@@ -14,6 +14,7 @@ import OrderTimeline from './OrderTimeline'
 import ItemSearchSelect from '../ItemSearchSelect'
 import PhotoLightbox from '../PhotoLightbox'
 import { BanIcon, EditIcon, NoteIcon, PrinterIcon } from '../icons'
+import { STOCK_ENABLED } from '../../lib/features'
 
 interface OrderDetailSheetProps {
   order: Order | null
@@ -130,7 +131,7 @@ export default function OrderDetailSheet({
                   <th className="px-3 py-2">Produto</th>
                   <th className="px-2 py-2 text-center">Pedido</th>
                   <th className="px-2 py-2 text-center">Vai</th>
-                  {open && <th className="px-2 py-2 text-center">Estoque</th>}
+                  {STOCK_ENABLED && open && <th className="px-2 py-2 text-center">Estoque</th>}
                   {order.status === 'ENTREGUE' && <th className="px-2 py-2 text-center">Chegou</th>}
                 </tr>
               </thead>
@@ -150,7 +151,7 @@ export default function OrderDetailSheet({
                       <td className={`px-2 py-2 text-center font-bold tabular-nums ${oi.quantity !== oi.requestedQuantity ? 'text-amber-700' : 'text-gray-900'}`}>
                         {oi.quantity}
                       </td>
-                      {open && (
+                      {STOCK_ENABLED && open && (
                         <td className={`px-2 py-2 text-center tabular-nums ${stock < oi.quantity ? 'font-bold text-red-600' : 'text-gray-600'}`}>{stock}</td>
                       )}
                       {order.status === 'ENTREGUE' && (

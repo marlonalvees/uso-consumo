@@ -24,6 +24,7 @@ import OrderDetailSheet from '../components/orders/OrderDetailSheet'
 import CancelOrderSheet from '../components/orders/CancelOrderSheet'
 import PickListPrint from '../components/orders/PickListPrint'
 import { readSoundEnabled, writeSoundEnabled } from '../lib/sound'
+import { STOCK_ENABLED } from '../lib/features'
 import {
   AlertIcon,
   BanIcon,
@@ -169,7 +170,7 @@ function BoardCard({
         {lines.length > 3 && <li className="pl-9 text-xs font-bold text-gray-500">+ {plural(lines.length - 3, 'item', 'itens')}</li>}
       </ul>
 
-      {lowStockCount > 0 && (
+      {STOCK_ENABLED && lowStockCount > 0 && (
         <p className="mt-2 flex items-center gap-1.5 text-xs font-bold text-red-600">
           <AlertIcon className="h-3.5 w-3.5" /> {plural(lowStockCount, 'item', 'itens')} sem saldo suficiente
         </p>
@@ -610,7 +611,7 @@ export default function GestaoPedidos() {
         title="Marcar como enviado?"
         message={
           <>
-            O pedido da filial <strong>{confirmShip?.branch.name}</strong> sai da central e o estoque dos itens é baixado. A filial é
+            O pedido da filial <strong>{confirmShip?.branch.name}</strong> sai da central{STOCK_ENABLED && ' e o estoque dos itens é baixado'}. A filial é
             avisada para confirmar quando chegar.
           </>
         }

@@ -3,6 +3,7 @@ import { api, ApiError } from '../lib/api'
 import { useToast } from '../context/ToastContext'
 import type { Category, Item, Packaging, Supplier } from '../types'
 import { btnPrimary, btnSecondary, inputClass, labelClass, selectClass } from '../lib/ui'
+import { STOCK_ENABLED } from '../lib/features'
 import Sheet from './ui/Sheet'
 import { CheckIcon, PlusIcon } from './icons'
 
@@ -255,31 +256,35 @@ export default function ProductEditModal({ item, mode = 'edit', categories, pack
             </select>
           </div>
         </div>
-        <p className="-mt-2 text-xs text-gray-500">O custo médio se atualiza sozinho a cada compra recebida com custo. Aqui é só o valor inicial.</p>
+        {STOCK_ENABLED && (
+          <>
+            <p className="-mt-2 text-xs text-gray-500">O custo médio se atualiza sozinho a cada compra recebida com custo. Aqui é só o valor inicial.</p>
 
-        <div className="grid grid-cols-2 gap-3">
-          <div>
-            <label htmlFor="product-min" className={labelClass}>
-              Estoque mínimo
-            </label>
-            <input id="product-min" type="number" min={0} step={1} value={form.minStock} onChange={(e) => set({ minStock: e.target.value })} className={inputClass} />
-          </div>
-          <div>
-            <label htmlFor="product-target" className={labelClass}>
-              Estoque ideal
-            </label>
-            <input
-              id="product-target"
-              type="number"
-              min={0}
-              step={1}
-              value={form.targetStock}
-              onChange={(e) => set({ targetStock: e.target.value })}
-              placeholder="2× o mínimo"
-              className={inputClass}
-            />
-          </div>
-        </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label htmlFor="product-min" className={labelClass}>
+                  Estoque mínimo
+                </label>
+                <input id="product-min" type="number" min={0} step={1} value={form.minStock} onChange={(e) => set({ minStock: e.target.value })} className={inputClass} />
+              </div>
+              <div>
+                <label htmlFor="product-target" className={labelClass}>
+                  Estoque ideal
+                </label>
+                <input
+                  id="product-target"
+                  type="number"
+                  min={0}
+                  step={1}
+                  value={form.targetStock}
+                  onChange={(e) => set({ targetStock: e.target.value })}
+                  placeholder="2× o mínimo"
+                  className={inputClass}
+                />
+              </div>
+            </div>
+          </>
+        )}
       </div>
     </Sheet>
   )

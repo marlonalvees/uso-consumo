@@ -17,6 +17,7 @@ import GestaoEstoque from './pages/GestaoEstoque'
 import GestaoCompras from './pages/GestaoCompras'
 import Relatorios from './pages/Relatorios'
 import Cadastros from './pages/Cadastros'
+import { STOCK_ENABLED } from './lib/features'
 
 function DefaultRedirect() {
   const { user } = useAuth()
@@ -46,8 +47,8 @@ function App() {
                           <Route path="gestao" element={<GestaoPedidos />} />
                           {/* endereço antigo (links e notificações já enviadas) */}
                           <Route path="administracao" element={<Navigate to="/gestao" replace />} />
-                          <Route path="estoque" element={<GestaoEstoque />} />
-                          <Route path="compras" element={<GestaoCompras />} />
+                          {STOCK_ENABLED && <Route path="estoque" element={<GestaoEstoque />} />}
+                          {STOCK_ENABLED && <Route path="compras" element={<GestaoCompras />} />}
                           <Route path="relatorios" element={<Relatorios />} />
                           <Route path="cadastros" element={<Cadastros />} />
                         </Route>

@@ -12,6 +12,7 @@ import {
   TruckIcon,
   WarehouseIcon,
 } from '../components/icons'
+import { STOCK_ENABLED } from './features'
 
 export interface NavItem {
   to: string
@@ -23,7 +24,7 @@ export interface NavItem {
   badge?: 'novos' | 'ativos'
 }
 
-export const ADMIN_NAV: NavItem[] = [
+const ADMIN_LINKS: NavItem[] = [
   { to: '/dashboard', label: 'Início', icon: HomeIcon, primary: true },
   { to: '/gestao', label: 'Pedidos', icon: ClipboardIcon, primary: true, badge: 'novos' },
   { to: '/estoque', label: 'Estoque', icon: WarehouseIcon, primary: true },
@@ -32,6 +33,9 @@ export const ADMIN_NAV: NavItem[] = [
   { to: '/cadastros', label: 'Cadastros', icon: TagIcon, primary: false },
   { to: '/pedidos', label: 'Pedido p/ filial', icon: PlusIcon, primary: false },
 ]
+
+/** Estoque e Compras só aparecem com o controle de estoque ligado (lib/features.ts). */
+export const ADMIN_NAV: NavItem[] = ADMIN_LINKS.filter((link) => STOCK_ENABLED || (link.to !== '/estoque' && link.to !== '/compras'))
 
 export const SUPERVISOR_NAV: NavItem[] = [
   { to: '/pedidos', label: 'Pedir', icon: BagIcon, primary: true },
